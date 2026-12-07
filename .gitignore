@@ -1,0 +1,8 @@
+# secrets and certs
+.env
+*.pfx
+*.cer
+*.key
+# local run output
+output/
+*.log
