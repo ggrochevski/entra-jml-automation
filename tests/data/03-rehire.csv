@@ -1,0 +1,2 @@
+EmployeeId,FirstName,LastName,Department,JobTitle,ManagerId,StartDate,EndDate,Action
+E3003,Emma,Johnson,Sales,Senior Account Executive,E3001,2027-01-04,,Join

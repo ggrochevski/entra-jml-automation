@@ -1,0 +1,10 @@
+EmployeeId,FirstName,LastName,Department,JobTitle,ManagerId,StartDate,EndDate,Action
+E1001,Ana,Souza,Finance,Finance Manager,,2026-12-14,,Join
+E2001,Marcus,Lee,IT,IT Manager,,2026-12-14,,Join
+E3001,Priya,Patel,Sales,Sales Manager,,2026-12-14,,Join
+E1002,Carla,Mendes,Finance,Financial Analyst,E1001,2026-12-14,,Join
+E2002,David,Kim,IT,IT Support Technician,E2001,2026-12-14,,Join
+E3002,Sofia,Rossi,Sales,Sales Representative,E3001,2026-12-14,,Join
+E1003,Noah,Brown,Finance,Accountant,E1001,2026-12-14,,Join
+E2003,Liam,O'Brien,IT,Systems Administrator,E2001,2026-12-14,,Join
+E3003,Emma,Johnson,Sales,Account Executive,E3001,2026-12-14,,Join

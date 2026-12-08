@@ -1,0 +1,13 @@
+EmployeeId,FirstName,LastName,Department,JobTitle,ManagerId,StartDate,EndDate,Action
+E1004,John,Smith,Finance,Accountant,E1001,2026-12-21,,Join
+E3004,John,Smith,Sales,Sales Representative,E3001,2026-12-21,,Join
+E2004,Mei,Chen,IT,Help Desk Analyst,E2001,2026-12-21,,Join
+E1005,Lucas,Oliveira,Finance,Payroll Specialist,E9999,2026-12-21,,Join
+E3005,Fatima,Ali,Sales,Sales Coordinator,E3001,2026-12-21,,Join
+E1002,Carla,Mendes,Sales,Sales Analyst,E3001,2026-12-14,,Move
+E2002,David,Kim,Finance,Finance Systems Analyst,E1001,2026-12-14,,Move
+E3002,Sofia,Rossi,IT,IT Support Technician,E2001,2026-12-14,,Move
+E1003,Noah,Brown,Finance,Accountant,E1001,2026-12-14,2026-12-21,Leave
+E2003,Liam,O'Brien,IT,Systems Administrator,E2001,2026-12-14,2026-12-21,Leave
+E3003,Emma,Johnson,Sales,Account Executive,E3001,2026-12-14,2026-12-21,Leave
+E3099,Tom,,Sales,Sales Representative,E3001,2026-13-45,,Hire
