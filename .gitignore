@@ -6,3 +6,7 @@
 # local run output
 output/
 *.log
+# Adding out/
+out/
+# Adding config/protected.json
+config/protected.json
