@@ -1,0 +1,5 @@
+{
+  "Finance": ["JML-Dept-Finance", "JML-App-SAML", "JML-Lic-P2"],
+  "IT":      ["JML-Dept-IT", "JML-App-SAML", "JML-App-OIDC", "JML-Lic-P2"],
+  "Sales":   ["JML-Dept-Sales", "JML-App-OIDC", "JML-Lic-P2"]
+}
