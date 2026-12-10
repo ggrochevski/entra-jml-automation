@@ -1,0 +1,10 @@
+EmployeeId,FirstName,LastName,Department,JobTitle,ManagerId,StartDate,EndDate,Action
+E4001,Ana,,Finance,Accountant,E1001,2026-12-21,,Join
+E4002,Bruno,Costa,Finance,Accountant,E1001,2026-13-45,,Join
+E4003,Clara,Lima,Finance,Accountant,E1001,2026-12-21,,Hire
+E4004,Diego,Souza,Marketing,Analyst,E1001,2026-12-21,,Join
+E4005,Elena,Rocha,Finance,Accountant,,2026-12-21,,Join
+E4006,Felipe,Alves,Finance,Accountant,E1001,2026-12-01,,Leave
+E4007,Gabi,Nunes,Finance,Accountant,E1001,2026-12-21,2026-12-01,Join
+E4007,Hugo,Pires,Sales,Analyst,E3001,2026-12-21,,Join
+X12,Iris,Melo,IT,Analyst,E2001,2026-12-21,,Join
