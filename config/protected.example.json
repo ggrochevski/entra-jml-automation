@@ -1,6 +1,7 @@
 {
   "protectedUpns": [
     "breakglass@<tenant>.onmicrosoft.com",
-    "<your-admin-upn>"
+    "<your-admin-upn>",
+    "<setup-admin-upn>"
   ]
 }

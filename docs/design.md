@@ -1,18 +1,15 @@
-mkdir docs
-@"
 # Design notes
 
 ## Tenant
-- Test tenant: Default Directory (Entra ID Free)
-- P2 trial: not activated yet
+- Test tenant: Default Directory (Entra ID P2 trial)
+- P2 trial: started 2026-12-25, expires 2027-01-25 (recurring billing off)
+- License SKU: Microsoft Entra ID P2 (SkuId 84a661c4-e949-4bd2-a560-ed7766fcaf2b)
+- License group: JML-Lic-P2 is the only group with a license (group-based licensing)
+- Setup admin: cloud-only member Global Admin for portal and billing work (the personal account can't use billing pages)
 
 ## App identity
 - App: jml-automation (certificate auth, AppOnly)
 - Certificate expires: 2027-06-07
-"@ | Set-Content docs\design.md -Encoding utf8
-git add docs
-git commit -m "Add design notes"
-git push
 
 ## Design decisions
 
@@ -48,6 +45,7 @@ Revocation stops new tokens; already-issued tokens can live up to ~1 hour.
 
 ### Protected accounts
 config/protected.json (git-ignored; template in protected.example.json). Matching rows = Skipped.
+Protected: break-glass admin, personal admin, setup admin.
 
 ### Row statuses
 Succeeded, NoChange, Skipped, Failed
@@ -59,4 +57,4 @@ One JSON file per run in out/. No passwords, ever.
 Random, force change at next sign-in, never logged. Production would use a Temporary Access Pass (TAP) or SSPR.
 
 ### Trial-aware config
-config/settings.json: "licenseVerify": true. Set it to false after the P2 trial ends.
+config/settings.json: "licenseVerify": true. Set it to false after the P2 trial ends (2027-01-25).
