@@ -6,6 +6,7 @@
 - License SKU: Microsoft Entra ID P2 (SkuId 84a661c4-e949-4bd2-a560-ed7766fcaf2b)
 - License group: JML-Lic-P2 is the only group with a license (group-based licensing)
 - Setup admin: cloud-only member Global Admin for portal and billing work (the personal account can't use billing pages)
+- Test users: JML Test Apps (in both app groups), JML Test License (license group only, no app access)
 
 ## App identity
 - App: jml-automation (certificate auth, AppOnly)
@@ -32,6 +33,23 @@ Columns: EmployeeId, FirstName, LastName, Department, JobTitle, ManagerId, Start
 | Sales | JML-Dept-Sales, JML-App-OIDC, JML-Lic-P2 |
 
 Group licensing and app assignment ignore nested groups, so users are added directly to every group that grants something.
+
+### SSO apps
+| App | Protocol | Assigned group | Assignment required |
+|---|---|---|---|
+| JML SAML Toolkit | SAML (Microsoft Entra SAML Toolkit, gallery app) | JML-App-SAML | Yes |
+| JML OIDC Test | OIDC (single tenant, ID tokens only, no client secret) | JML-App-OIDC | Yes |
+
+- Only groups are assigned, never users, so access follows group membership
+- OIDC permissions: openid and profile (delegated), with admin consent. Apps that require assignment need tenant-wide consent
+- Granting admin consent also assigned the admin to the app directly; that assignment was removed
+- OIDC redirect URI: http://localhost:8400. The token is decoded locally; https://jwt.ms stopped working in Dec 2026
+- Proof: member signs in, non-member is blocked with AADSTS50105 (evidence/phase-03-*)
+
+Known limits:
+- Global Administrators bypass "Assignment required", so never test access with an admin account
+- The local decode reads the ID token but does not verify its signature; a real app must
+- The OIDC test uses the implicit flow; a production web app should use the authorization code flow with PKCE
 
 ### Decision rule (every row)
 1. Look up user by EmployeeId
