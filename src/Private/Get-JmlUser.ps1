@@ -25,5 +25,5 @@ function Get-JmlUser {
     if ($users.Count -gt 1) {
         throw "Found $($users.Count) users with EmployeeId '$EmployeeId', expected 0 or 1"
     }
-    $users
+    $users | Select-Object -First 1
 }
