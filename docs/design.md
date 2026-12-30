@@ -51,6 +51,20 @@ Known limits:
 - The local decode reads the ID token but does not verify its signature; a real app must
 - The OIDC test uses the implicit flow; a production web app should use the authorization code flow with PKCE
 
+### Joiner
+Order: find by EmployeeId, create if missing, set manager, add groups, check license.
+- Step statuses: Succeeded, NoChange, Warning, Skipped, Failed
+- Row status: Failed if any step failed; Succeeded if anything changed; otherwise NoChange
+- Blank or unknown manager = Warning, and the user is still created
+- Existing but disabled user = Skipped (possible rehire; rule to be decided after Phase 7)
+- The UPN domain comes from the JML_UPN_DOMAIN environment variable
+- Temporary passwords go only to out/temp-passwords.csv (git-ignored), deleted after testing
+- Proof: 5 joiners tested against both apps, 10 of 10 results match the access map (evidence/phase-05-*)
+
+Known limits:
+- Entra reads can lag behind writes, so an immediate rerun can report Succeeded for a change already made. Wait a few minutes before a rerun
+- The joiner does not correct department or title on an existing user; that is the mover's job
+
 ### Decision rule (every row)
 1. Look up user by EmployeeId
 2. Work out desired state from row + access map
